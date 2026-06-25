@@ -1,0 +1,426 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background: linear-gradient(140deg, #e0e7ef 0%, #006633 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+/* Botón menú */
+.sidebar-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 102;
+  background: #006633;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+/* Menú lateral oculto por defecto */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 220px;
+  height: 100vh;
+  background: #095c3b;
+  color: #fff;
+  padding: 60px 0;
+  z-index: 100;
+  transition: transform 0.3s;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.07);
+  transform: translateX(-100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+/* El contenido se desplaza cuando el menú está abierto */
+.sidebar.open ~ .dashboard {
+  margin-left: 220px;
+}
+.dashboard {
+  margin-left: 0;
+  transition: margin-left 0.3s;
+  padding: 32px;
+  min-height: 100vh;
+}
+/* Título del menú lateral */
+.sidebar-title {
+  text-align: center;
+  padding: 15px;
+  color: #fff;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-title .fa-user-circle {
+  font-size: 24px;
+  margin-right: 10px;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar li {
+  padding: 16px 32px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sidebar li.active {
+  background: #fff;
+  color: #006633;
+  font-weight: bold;
+  border-left: 6px solid #009e60;
+}
+.sidebar li.active:hover {
+  background: #fff;
+  color: #006633;
+  font-weight: bold;
+  border-left: 6px solid #009e60;
+}
+.sidebar li:hover {
+  background: #004d26;
+}
+.sidebar ul li a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.sidebar .btn-logout {
+  display: block;
+  margin: 0 10px;
+  padding: 10px 15px;
+  margin-top: 20px;
+  background-color: #dc3545;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+}
+
+.sidebar .btn-logout:hover {
+  background-color: #c82333;
+}
+
+.sidebar .btn-logout i {
+  margin-right: 4px; /* Espacio entre el ícono y el texto */
+}
+
+/* Submenú de asistencias */
+.has-submenu > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-weight: inherit;
+}
+.submenu {
+  display: none;
+  list-style: none;
+  padding-left: 18px;
+  margin: 0;
+  background: transparent;
+  border-radius: 0 0 12px 12px;
+}
+.has-submenu.open > .submenu {
+  display: block;
+}
+.submenu li {
+  margin: 10px 0;
+  padding: 0;
+  background: none;
+}
+.submenu li a {
+  font-size: 1em;
+  color: white;
+  padding: 8px 0 8px 12px;
+  display: block;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+.submenu li a:hover {
+  color: #006633;
+  background: #e0f2e9;
+  text-decoration: none;
+}
+/* Banners */
+.banners {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  transition: opacity 0.6s ease;
+}
+
+.banners:hover > :not(:hover) {
+  scale: 0.8;
+  opacity: 0.4;
+}
+
+.banner {
+  flex: 1 1 200px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  padding: 24px;
+  text-align: center;
+  min-width: 180px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.banner i {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+.total-empleados {
+  background: #888;
+}
+.a-tiempo-mes {
+  background: #009e60;
+}
+.a-tiempo-hoy {
+  background: #ffc107;
+  color: #fff;
+}
+.a-tiempo-hoy i {
+  color: #fff;
+}
+.tarde-hoy {
+  background: #e53935;
+}
+.tarde-hoy i {
+  color: #fff;
+}
+
+.a-tiempo-mes:hover,
+.a-tiempo-hoy:hover,
+.tarde-hoy:hover {
+  cursor: pointer;
+}
+
+.banner h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: inherit;
+}
+.banner span {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: inherit;
+}
+/* Gráfica */
+.grafica {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.grafica h2 {
+  margin-bottom: 16px;
+  color: #006633;
+}
+#grafica-mensual {
+  width: 100% !important;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #009e60;
+  border-radius: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 12px;
+}
+
+/* Estilos para los mensajes de estado */
+
+/* Contenedor principal de mensajes */
+#status-message-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: auto;
+  max-width: 350px;
+}
+
+/* Estilo base para los mensajes */
+.status-message {
+  padding: 15px 25px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Estilo para mensajes de éxito */
+.status-message.success {
+  background-color: #4caf50; /* Verde */
+}
+
+/* Estilo para mensajes de error */
+.status-message.error {
+  background-color: #f44336; /* Rojo */
+}
+
+.estadistica-asistencia {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  opacity: 1;
+}
+
+.tabla-asistencia {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  padding: 28px 20px;
+  margin: 32px auto 0 auto;
+  width: fit-content;
+}
+
+.tabla-asistencia table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-asistencia th,
+.tabla-asistencia td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.tabla-asistencia th {
+  background: #006633;
+  color: fff;
+  font-weight: bold;
+}
+
+/* Estilos para la ventana modal de la lista de asistencia*/
+.modal {
+  display: none; /* Oculta la ventana por defecto */
+  position: fixed;
+  z-index: 1000; /* Asegura que esté por encima de todo */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4); /* Fondo semi-transparente */
+  padding-top: 60px;
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto; /* 5% arriba y centrado horizontalmente */
+  padding: 2rem;
+  border: 1px solid #888;
+  width: 80%; /* Ancho de la ventana modal */
+  max-width: 700px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  position: relative;
+  animation-name: animatetop;
+  animation-duration: 0.4s;
+}
+
+.close-button {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+}
+
+/* Animación para que la modal aparezca desde arriba */
+@keyframes animatetop {
+  from {
+    top: -300px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+/* Estilos para la lista dentro de la modal */
+#lista-empleados-container {
+  margin-top: 1rem;
+}
+
+#lista-empleados-container ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+#lista-empleados-container li {
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+#lista-empleados-container li:last-child {
+  border-bottom: none;
+}
+
+/* Responsive: banners en columna en pantallas pequeñas */
+@media (max-width: 700px) {
+  .banners {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .banner {
+    min-width: 0;
+  }
+}

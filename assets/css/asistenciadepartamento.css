@@ -1,0 +1,131 @@
+/* Contenedor principal de la tabla */
+.contenedor-tabla {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+    padding: 28px 20px;
+    margin: 32px auto 0 auto;
+    max-width: max-content;
+    width: fit-content;
+    position: relative;
+}
+
+/* Tabla de asistencia por departamento */
+.asistenciadepartamento-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: #fff;
+    color: #111;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    min-width: 600px;
+}
+
+/* Celdas de la tabla */
+.asistenciadepartamento-table th, .asistenciadepartamento-table td {
+    border: 1px solid #e0e0e0;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 1.05rem;
+    background: #fff;
+    color: #111;
+}
+
+/* Encabezado de la tabla */
+.asistenciadepartamento-table th {
+    background: #006633;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+/* Efecto hover en filas */
+.asistenciadepartamento-table tbody tr:hover {
+    background: #f3f7f4;
+    transition: background 0.2s;
+}
+
+/* Barra de búsqueda y filtros encima de la tabla */
+.filtros-asistencia {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+/* Input y select de búsqueda */
+.filtros-asistencia input,
+.filtros-asistencia select {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Botón de búsqueda */
+.btn-buscar {
+    background: linear-gradient(90deg, #009e60 0%, #00b86b 100%);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 22px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,158,96,0.10);
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+}
+
+/* Efecto hover y focus en el botón de búsqueda */
+.btn-buscar:hover, .btn-buscar:focus {
+    background: linear-gradient(90deg, #00b86b 0%, #009e60 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 4px 16px rgba(0,158,96,0.18);
+    outline: none;
+}
+
+/* Título principal */
+.dashboard h1 {
+    color: black;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    display: inline-block;
+    padding-bottom: 6px;
+}
+
+/* Responsive para pantallas medianas y pequeñas */
+@media (max-width: 800px) {
+    .contenedor-tabla {
+        max-width: 98vw;
+        padding: 12px 2vw;
+    }
+    .asistenciadepartamento-table th,
+    .asistenciadepartamento-table td {
+        padding: 8px 4px;
+        font-size: 0.95rem;
+    }
+    .modal-contenido {
+        min-width: 0;
+        padding: 18px 6vw;
+    }
+    .dashboard h1 {
+        font-size: 1.4rem;
+        margin-top: 18px;
+        margin-bottom: 14px;
+    }
+    .filtros-asistencia {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+}

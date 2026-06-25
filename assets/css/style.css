@@ -1,0 +1,172 @@
+/* --- Reset y fuente base --- */
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Fondo y layout general del body --- */
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(140deg, #e0e7ef 0%, #006633 100%);
+}
+
+/* --- Capa decorativa fija para el fondo --- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* --- Estilo general de formularios --- */
+form {
+  width: 350px;
+  max-width: 95vw;
+  min-height: 320px;
+  margin-top: 120px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px;
+  gap: 16px;
+}
+
+/* --- Inputs de texto y contraseña en formularios --- */
+form input[type="text"],
+form input[type="password"] {
+  outline: none;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+/* --- Botón principal de formularios --- */
+form button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #006633;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 3px;
+}
+
+/* --- Efecto hover en botón de formulario --- */
+form button:hover {
+  background: #004d26;
+}
+
+/* --- Contenedor para centrar cajas visibles --- */
+.box-visible {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- Imagen dentro del formulario (por ejemplo, logo) --- */
+form img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 16px;
+}
+
+/* --- Footer fijo en la parte inferior --- */
+.footer-copy {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: #2b2828;
+  color: #386694;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 1rem;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+/* --- Barra superior con logo y nombre de la app --- */
+.logo-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  color: #006633;
+  font-size: 2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+/* --- Imagen del logo en la barra superior --- */
+.logo-img {
+  height: 40px;
+  width: auto;
+}
+
+/* --- Responsive para pantallas pequeñas --- */
+@media (max-width: 600px) {
+  /* --- Ajuste de la barra superior --- */
+  .logo-container {
+    font-size: 1.2rem;
+    padding: 10px 8px;
+  }
+
+  /* --- Formularios más pequeños y compactos --- */
+  form {
+    width: 95vw;
+    min-width: 0;
+    margin-top: 80px;
+    padding: 10px 0;
+  }
+
+  /* --- Imagen del formulario más pequeña --- */
+  form img {
+    width: 70px;
+    height: 70px;
+  }
+
+  /* --- Footer más compacto --- */
+  .footer-copy {
+    font-size: 0.9rem;
+    padding: 8px 0;
+  }
+
+  /* --- Inputs y botones más pequeños en formularios --- */
+  form input[type="text"],
+  form input[type="password"] {
+    width: 90%;
+    font-size: 1rem;
+  }
+  form button {
+    width: 90%;
+    font-size: 1rem;
+  }
+}
